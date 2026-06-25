@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Digital Agency Work Evolves</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300;1,8..60,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #f8f6f1;
+  --bg2:      #f0ede5;
+  --bg3:      #e6e2d8;
+  --surface:  #ffffff;
+  --ink:      #1a1814;
+  --ink2:     #4a4740;
+  --ink3:     #888278;
+  --ink4:     #b8b2a8;
+  --border:   rgba(26,24,20,0.10);
+  --border2:  rgba(26,24,20,0.18);
+  --border3:  rgba(26,24,20,0.30);
+  --red:      #b83232;
+  --gold:     #8a6a1a;
+}
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+html { }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 300;
+  min-height: 100vh;
+}
+
+/* ── HERO / INTRO ── */
+.intro {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 32px 32px 24px;
+  border-bottom: 0.5px solid var(--border2);
+}
+.intro-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.intro-kicker::before {
+  content: '';
+  display: inline-block;
+  width: 24px;
+  height: 0.5px;
+  background: var(--ink3);
+}
+.intro h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(24px, 3.2vw, 36px);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+.intro h1 em {
+  font-style: italic;
+  font-weight: 400;
+}
+.intro-body {
+  font-size: 14px;
+  line-height: 1.72;
+  color: var(--ink2);
+  max-width: 600px;
+}
+.intro-body p + p { margin-top: 10px; }
+.intro-body strong { font-weight: 400; color: var(--ink); }
+.intro-meta {
+  margin-top: 20px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.meta-block {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.meta-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink4);
+}
+.meta-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink2);
+}
+.legend-chips {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--ink2);
+}
+.chip-icon { flex-shrink: 0; }
+
+/* ── MAP SECTION ── */
+.map-section {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  z-index: 10;
+}
+.map-header {
+  padding: 16px 28px 14px;
+  border-bottom: 0.5px solid var(--border2);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+  flex-shrink: 0;
+  background: var(--bg);
+}
+.map-title {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--ink2);
+}
+.slider-centre {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 320px;
+}
+.slider-track-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+.slider-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--ink2);
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 3px;
+  background: var(--border3);
+  outline: none;
+  cursor: pointer;
+  border-radius: 2px;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 1.5px var(--ink), 0 2px 8px rgba(26,24,20,0.22);
+  transition: transform 0.12s;
+}
+input[type=range]:active::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+input[type=range]::-moz-range-thumb {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 3px solid var(--bg);
+  box-shadow: 0 0 0 1.5px var(--ink);
+}
+.year-display {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-align: center;
+}
+.slider-hint {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink3);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.header-right {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.map-wrap {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: default;
+}
+
+/* ── SIDE PANEL ── */
+#panel {
+  position: absolute;
+  top: 0; right: 0;
+  width: 300px;
+  height: 100%;
+  background: var(--surface);
+  border-left: 0.5px solid var(--border2);
+  transform: translateX(100%);
+  transition: transform 0.22s cubic-bezier(0.4,0,0.2,1);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -12px 0 40px rgba(26,24,20,0.08);
+}
+#panel.open { transform: translateX(0); }
+
+.ph {
+  padding: 18px 20px 14px;
+  border-bottom: 0.5px solid var(--border);
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ph-disc-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink4);
+  margin-bottom: 5px;
+}
+.ph-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.ph-stage {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--ink3);
+  margin-top: 5px;
+  letter-spacing: 0.04em;
+}
+.ph-close {
+  background: none;
+  border: 0.5px solid var(--border2);
+  border-radius: 3px;
+  width: 24px; height: 24px;
+  cursor: pointer;
+  color: var(--ink3);
+  font-size: 12px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-family: 'JetBrains Mono', monospace;
+  transition: background 0.12s, color 0.12s;
+  margin-top: 2px;
+}
+.ph-close:hover { background: var(--bg2); color: var(--ink); }
+
+.panel-body {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 20px;
+}
+.panel-body::-webkit-scrollbar { width: 2px; }
+.panel-body::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 1px; }
+
+.pdesc {
+  padding: 14px 20px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--ink2);
+  border-bottom: 0.5px solid var(--border);
+}
+
+.panel-legend {
+  padding: 10px 20px;
+  border-bottom: 0.5px solid var(--border);
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.pl-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--ink3);
+  letter-spacing: 0.04em;
+}
+
+.psec { padding: 12px 20px; }
+.psec-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink4);
+  margin-bottom: 10px;
+}
+
+.comp-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 0.5px solid var(--border);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.comp-row:last-child { border-bottom: none; }
+.cicon {
+  width: 16px; height: 16px;
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  margin-top: 1px;
+}
+.clabel { flex: 1; min-width: 0; color: var(--ink); }
+.ctype {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  color: var(--ink4);
+  flex-shrink: 0;
+  margin-top: 2px;
+  letter-spacing: 0.04em;
+}
+.cstage {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8px;
+  color: var(--ink3);
+  flex-shrink: 0;
+  margin-top: 2px;
+  text-align: right;
+}
+
+.ms-row {
+  display: flex;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 0.5px solid var(--border);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.ms-row:last-child { border-bottom: none; }
+.ms-year {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink4);
+  min-width: 34px;
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+.ms-label { color: var(--ink2); }
+
+/* ── HINT ── */
+#hint {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  border-radius: 4px;
+  padding: 10px 18px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: rgba(248,246,241,0.85);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  white-space: nowrap;
+  z-index: 60;
+  box-shadow: 0 6px 24px rgba(26,24,20,0.22);
+  transition: opacity 0.3s;
+  letter-spacing: 0.02em;
+}
+#hint.gone { opacity: 0; pointer-events: none; }
+#hint-close {
+  background: none; border: none;
+  color: rgba(248,246,241,0.45);
+  cursor: pointer; font-size: 14px; padding: 0; line-height: 1;
+}
+#hint-close:hover { color: rgba(248,246,241,0.9); }
+
+/* ── FOOTER ── */
+.map-footer {
+  padding: 9px 28px;
+  border-top: 0.5px solid var(--border);
+  display: flex;
+  gap: 6px 14px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  background: var(--bg);
+  align-items: center;
+}
+.leg {
+  display: flex; align-items: center; gap: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  color: var(--ink3);
+  cursor: pointer;
+  transition: color 0.12s;
+  letter-spacing: 0.02em;
+}
+.leg:hover { color: var(--ink); }
+.leg-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.footer-sep {
+  width: 0.5px;
+  height: 14px;
+  background: var(--border2);
+  margin: 0 4px;
+}
+.footer-type-legend {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-left: auto;
+}
+.ftl {
+  display: flex; align-items: center; gap: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  color: var(--ink4);
+  letter-spacing: 0.04em;
+}
+</style>
+</head>
+<body>
+
+<!-- ── INTRODUCTION ── -->
+<section class="intro">
+  <div class="intro-kicker">Wardley Map · Digital Services Industry · 2000–2026</div>
+  <h1>Where does <em>agency work</em><br>actually sit on the map?</h1>
+  <div class="intro-body">
+    <p>A Wardley map positions capabilities on two axes: <strong>visibility to the client</strong> (vertical) and <strong>stage of evolution</strong> — from novel and scarce, through custom craft and productised tooling, toward utility (horizontal). The further right a capability sits, the less it differentiates an agency.</p>
+    <p>Drag the timeline below to watch how each discipline has moved. Click any node to see its sub-components — and which parts require genuine <em>judgment</em> versus those reduced to <em>execution</em>.</p>
+  </div>
+</section>
+
+<!-- ── MAP ── -->
+<section class="map-section" id="map">
+  <div class="map-header">
+    <span class="map-title">Capability evolution over time</span>
+    <div class="slider-centre">
+      <div class="year-display" id="ynl">2026</div>
+      <div class="slider-track-row">
+        <span class="slider-label">2000</span>
+        <input type="range" id="slider" min="2000" max="2026" value="2026" step="1">
+        <span class="slider-label">2026</span>
+      </div>
+      <span class="slider-hint">Drag to travel through time</span>
+    </div>
+    <div class="header-right"></div>
+  </div>
+
+  <div class="map-wrap">
+    <canvas id="c"></canvas>
+
+    <div id="hint">
+      <span>↗&nbsp; Click any discipline to explore its sub-components</span>
+      <button id="hint-close">✕</button>
+    </div>
+
+    <div id="panel">
+      <div class="ph">
+        <div>
+          <div class="ph-disc-label">Discipline</div>
+          <div class="ph-name" id="p-name"></div>
+          <div class="ph-stage" id="p-stage"></div>
+        </div>
+        <button class="ph-close" id="p-close">✕</button>
+      </div>
+      <div class="panel-body">
+        <div class="panel-legend">
+          <div class="pl-item">
+            <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4.5" fill="#92400e" opacity="0.82"/></svg>
+            Judgment
+          </div>
+          <div class="pl-item">
+            <svg width="10" height="10" viewBox="0 0 10 10"><rect x="1" y="1" width="8" height="8" rx="1" fill="none" stroke="#1e4d7a" stroke-width="1.2"/></svg>
+            Execution
+          </div>
+          <div class="pl-item">
+            <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4.5" fill="#92400e" opacity="0.6"/><circle cx="5" cy="5" r="2.2" fill="#1e4d7a" opacity="0.75"/></svg>
+            Both
+          </div>
+        </div>
+        <div class="pdesc" id="p-desc"></div>
+        <div class="psec">
+          <div class="psec-title">Sub-components <span id="p-comp-year" style="color:var(--ink4)"></span></div>
+          <div id="p-comps"></div>
+        </div>
+        <div class="psec" style="border-top:0.5px solid var(--border)">
+          <div class="psec-title">Key milestones</div>
+          <div id="p-miles"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="map-footer" id="map-footer">
+    <div class="footer-type-legend">
+      <div class="ftl">
+        <svg width="9" height="9" viewBox="0 0 9 9"><circle cx="4.5" cy="4.5" r="4" fill="#92400e" opacity="0.82"/></svg>
+        Judgment
+      </div>
+      <div class="ftl">
+        <svg width="9" height="9" viewBox="0 0 9 9"><rect x="0.5" y="0.5" width="8" height="8" rx="1" fill="none" stroke="#1e4d7a" stroke-width="1.1"/></svg>
+        Execution
+      </div>
+      <div class="ftl">
+        <svg width="9" height="9" viewBox="0 0 9 9"><circle cx="4.5" cy="4.5" r="4" fill="#92400e" opacity="0.6"/><circle cx="4.5" cy="4.5" r="2" fill="#1e4d7a" opacity="0.75"/></svg>
+        Both
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+// ─── DATA ────────────────────────────────────────────────────────────────────
+
+const CLIENT_X = 0.50, CLIENT_Y = 0.04;
+
+const CLIENT_SUBNEEDS = [
+  { id:'cn-value',  label:'Delivers value',     x:0.18, y:0.12 },
+  { id:'cn-usable', label:'Is usable',           x:0.34, y:0.12 },
+  { id:'cn-perf',   label:'Performs & scales',   x:0.52, y:0.12 },
+  { id:'cn-secure', label:'Is secure',           x:0.70, y:0.12 },
+  { id:'cn-evol',   label:'Can evolve',          x:0.88, y:0.12 },
+];
+
+const CN_DISC_MAP = {
+  'cn-value':  ['discovery','data'],
+  'cn-usable': ['ux','ui','frontend'],
+  'cn-perf':   ['infra','backend','arch'],
+  'cn-secure': ['infra','arch','backend'],
+  'cn-evol':   ['arch','backend','delivery'],
+};
+
+const DISC = [
+  {
+    id:'discovery', label:'Product strategy', color:'#7c3aed',
+    valueY:0.42,
+    positions:[{year:2000,x:0.06},{year:2008,x:0.09},{year:2013,x:0.18},{year:2017,x:0.30},{year:2021,x:0.38},{year:2026,x:0.45}],
+    desc:'Understanding what to build and why. Process has productised — Design Sprints, Lean UX, OKRs — but the quality of judgment: challenging assumptions, navigating politics, making hard prioritisation calls, remains stubbornly custom.',
+    stage: y=> y<2010?'Genesis':y<2016?'Custom':y<2022?'Custom → Product':'Product',
+    components:[
+      { id:'ds-framing',   label:'Problem framing & assumption challenging', type:'J', yearVisible:2000, positions:[{year:2000,x:0.07},{year:2026,x:0.11}] },
+      { id:'ds-stakehol',  label:'Stakeholder alignment & politics',         type:'J', yearVisible:2000, positions:[{year:2000,x:0.06},{year:2026,x:0.08}] },
+      { id:'ds-roadmap',   label:'Roadmap prioritisation',                   type:'J', yearVisible:2000, positions:[{year:2000,x:0.10},{year:2026,x:0.18}] },
+      { id:'ds-jtbd',      label:'Jobs-to-be-Done research',                 type:'J', yearVisible:2004, positions:[{year:2004,x:0.14},{year:2026,x:0.24}] },
+      { id:'ds-okr',       label:'OKR setting & outcome framing',             type:'B', yearVisible:2014, positions:[{year:2014,x:0.26},{year:2019,x:0.38},{year:2026,x:0.52}] },
+      { id:'ds-lean',      label:'Lean Startup / Build-Measure-Learn',       type:'E', yearVisible:2011, positions:[{year:2011,x:0.22},{year:2016,x:0.36},{year:2026,x:0.52}] },
+      { id:'ds-sprint',    label:'Design Sprint (5-day format)',              type:'E', yearVisible:2016, positions:[{year:2016,x:0.38},{year:2021,x:0.54},{year:2026,x:0.62}] },
+    ],
+    milestones:[
+      {year:2001,label:'Agile Manifesto — largely ignored by agencies'},
+      {year:2011,label:'Lean Startup (Ries) enters agency vocabulary'},
+      {year:2013,label:'Design Thinking mainstreamed via IDEO / Stanford'},
+      {year:2016,label:'Google Design Sprint becomes packaged deliverable'},
+      {year:2019,label:'"Outcome over output" becomes standard pitch language'},
+      {year:2023,label:'AI generates personas, OKRs — execution commoditises'},
+    ]
+  },
+  {
+    id:'data', label:'Data & analytics', color:'#059669',
+    valueY:0.60,
+    positions:[{year:2000,x:0.07},{year:2010,x:0.11},{year:2015,x:0.23},{year:2018,x:0.36},{year:2022,x:0.48},{year:2026,x:0.58}],
+    desc:'From adding GA tags to product analytics, A/B testing, and ML integrations. Basic tracking is commodity. Genuine data strategy and real ML work remains custom — and is mostly overpromised by agencies.',
+    stage: y=> y<2012?'Genesis':y<2017?'Custom':y<2023?'Custom → Product':'Product',
+    components:[
+      { id:'da-strategy',  label:'Data strategy & governance',         type:'J', yearVisible:2015, positions:[{year:2015,x:0.12},{year:2026,x:0.18}] },
+      { id:'da-ml',        label:'ML model development',               type:'J', yearVisible:2018, positions:[{year:2018,x:0.14},{year:2022,x:0.22},{year:2026,x:0.30}] },
+      { id:'da-llm',       label:'LLM / RAG pipeline integration',     type:'B', yearVisible:2023, positions:[{year:2023,x:0.20},{year:2026,x:0.36}] },
+      { id:'da-segment',   label:'Event tracking strategy (Segment)',  type:'B', yearVisible:2012, positions:[{year:2012,x:0.22},{year:2018,x:0.44},{year:2026,x:0.64}] },
+      { id:'da-ab',        label:'A/B testing & experimentation',      type:'B', yearVisible:2013, positions:[{year:2013,x:0.24},{year:2018,x:0.46},{year:2026,x:0.66}] },
+      { id:'da-ga',        label:'Web analytics (GA / GTM setup)',     type:'E', yearVisible:2005, positions:[{year:2005,x:0.30},{year:2012,x:0.62},{year:2026,x:0.90}] },
+      { id:'da-product',   label:'Product analytics (Amplitude)',      type:'E', yearVisible:2014, positions:[{year:2014,x:0.28},{year:2020,x:0.54},{year:2026,x:0.70}] },
+      { id:'da-bi',        label:'BI dashboards (Looker, Tableau)',    type:'E', yearVisible:2016, positions:[{year:2016,x:0.38},{year:2022,x:0.62},{year:2026,x:0.74}] },
+    ],
+    milestones:[
+      {year:2006,label:'Google Analytics — free ubiquitous tracking'},
+      {year:2012,label:'"Big Data" enters agency pitch decks'},
+      {year:2014,label:'Segment popularises clean event tracking'},
+      {year:2015,label:'Amplitude & Mixpanel mature product analytics'},
+      {year:2018,label:'A/B testing becomes table stakes'},
+      {year:2023,label:'LLM APIs — every agency claims AI capabilities'},
+    ]
+  },
+  {
+    id:'ux', label:'UX design', color:'#b45309',
+    valueY:0.33,
+    positions:[{year:2000,x:0.10},{year:2007,x:0.13},{year:2012,x:0.22},{year:2016,x:0.37},{year:2019,x:0.50},{year:2022,x:0.58},{year:2026,x:0.65}],
+    desc:'Tooling and pattern libraries have productised fast. Figma, design systems, and named UI patterns mean practitioners select and adapt more than invent. The judgment layer — trust, friction, mental models — remains custom.',
+    stage: y=> y<2015?'Custom':y<2020?'Custom → Product':'Product',
+    components:[
+      { id:'ux-research',  label:'User research & insight synthesis',  type:'J', yearVisible:2000, positions:[{year:2000,x:0.08},{year:2026,x:0.14}] },
+      { id:'ux-usability', label:'Usability testing',                  type:'J', yearVisible:2000, positions:[{year:2000,x:0.12},{year:2010,x:0.20},{year:2026,x:0.30}] },
+      { id:'ux-ia',        label:'Information architecture',            type:'B', yearVisible:2000, positions:[{year:2000,x:0.16},{year:2012,x:0.30},{year:2026,x:0.46}] },
+      { id:'ux-wireframe', label:'Wireframing (Figma)',                 type:'E', yearVisible:2005, positions:[{year:2005,x:0.22},{year:2016,x:0.48},{year:2026,x:0.72}] },
+      { id:'ux-proto',     label:'Interactive prototyping (Framer)',    type:'E', yearVisible:2013, positions:[{year:2013,x:0.28},{year:2019,x:0.52},{year:2026,x:0.70}] },
+      { id:'ux-ds',        label:'Design system authoring',             type:'B', yearVisible:2016, positions:[{year:2016,x:0.30},{year:2020,x:0.50},{year:2026,x:0.66}] },
+      { id:'ux-a11y',      label:'Accessibility auditing',              type:'E', yearVisible:2014, positions:[{year:2014,x:0.24},{year:2020,x:0.52},{year:2026,x:0.68}] },
+    ],
+    milestones:[
+      {year:2007,label:'iPhone — resets all UX conventions for mobile'},
+      {year:2010,label:'Responsive design (Marcotte) forces full rethink'},
+      {year:2014,label:'Material Design + Apple HIG codify "good UX"'},
+      {year:2016,label:'Figma — collaborative design becomes standard'},
+      {year:2018,label:'Design systems (Carbon, Atlassian) mature as deliverables'},
+      {year:2022,label:'Figma AI — auto-layout, component variants, generation'},
+    ]
+  },
+  {
+    id:'ui', label:'UI / Visual design', color:'#b91c1c',
+    valueY:0.15,
+    positions:[{year:2000,x:0.12},{year:2007,x:0.17},{year:2012,x:0.27},{year:2015,x:0.44},{year:2018,x:0.58},{year:2022,x:0.70},{year:2026,x:0.80}],
+    desc:'Visual craft has commoditised faster than any other discipline. Flat design simplified the vocabulary; component libraries reduced bespoke work; Canva proved "good enough"; generative AI is now collapsing illustration entirely.',
+    stage: y=> y<2010?'Custom':y<2016?'Custom → Product':y<2022?'Product':'Product → Commodity',
+    components:[
+      { id:'ui-brand',    label:'Brand visual language creation',       type:'J', yearVisible:2000, positions:[{year:2000,x:0.10},{year:2026,x:0.14}] },
+      { id:'ui-photo',    label:'Photography & art direction',           type:'J', yearVisible:2000, positions:[{year:2000,x:0.14},{year:2026,x:0.20}] },
+      { id:'ui-motion',   label:'Motion & micro-animation',             type:'B', yearVisible:2012, positions:[{year:2012,x:0.24},{year:2018,x:0.44},{year:2026,x:0.60}] },
+      { id:'ui-tokens',   label:'Design tokens & theming',              type:'E', yearVisible:2017, positions:[{year:2017,x:0.34},{year:2021,x:0.54},{year:2026,x:0.68}] },
+      { id:'ui-complib',  label:'Component library (Figma)',            type:'E', yearVisible:2016, positions:[{year:2016,x:0.40},{year:2020,x:0.60},{year:2026,x:0.76}] },
+      { id:'ui-icons',    label:'Icon sets (Tabler, Lucide)',            type:'E', yearVisible:2008, positions:[{year:2008,x:0.40},{year:2015,x:0.66},{year:2026,x:0.88}] },
+      { id:'ui-genai',    label:'Gen-AI assets (Midjourney, Firefly)',  type:'E', yearVisible:2022, positions:[{year:2022,x:0.64},{year:2026,x:0.86}] },
+    ],
+    milestones:[
+      {year:2007,label:'Dribbble — aesthetic benchmark shifts upward'},
+      {year:2013,label:'Bootstrap 3 — any dev produces "professional" layouts'},
+      {year:2014,label:'iOS 7 flat + Material Design simplify vocabulary'},
+      {year:2016,label:'Figma components — visual design becomes assembly work'},
+      {year:2019,label:'Canva proves non-designers do "good enough" at scale'},
+      {year:2022,label:'Midjourney / DALL-E — custom illustration in freefall'},
+    ]
+  },
+  {
+    id:'arch', label:'Architecture', color:'#1d4ed8',
+    valueY:0.72,
+    positions:[{year:2000,x:0.07},{year:2006,x:0.13},{year:2012,x:0.26},{year:2016,x:0.40},{year:2020,x:0.50},{year:2026,x:0.60}],
+    desc:'Artisanal monoliths gave way to MVC, then microservices, then AWS reference architectures. Architecture is now largely pattern selection from a well-documented menu. Judgment of which pattern fits a given domain remains.',
+    stage: y=> y<2014?'Custom':y<2020?'Custom → Product':'Product',
+    components:[
+      { id:'ar-domain',   label:'Domain modelling & DDD',              type:'J', yearVisible:2000, positions:[{year:2000,x:0.08},{year:2026,x:0.14}] },
+      { id:'ar-security', label:'Security architecture',               type:'J', yearVisible:2000, positions:[{year:2000,x:0.10},{year:2015,x:0.16},{year:2026,x:0.24}] },
+      { id:'ar-api',      label:'API design (REST, GraphQL)',           type:'B', yearVisible:2006, positions:[{year:2006,x:0.20},{year:2014,x:0.38},{year:2026,x:0.58}] },
+      { id:'ar-micro',    label:'Microservices patterns',              type:'E', yearVisible:2014, positions:[{year:2014,x:0.26},{year:2018,x:0.46},{year:2026,x:0.62}] },
+      { id:'ar-event',    label:'Event-driven architecture',           type:'E', yearVisible:2015, positions:[{year:2015,x:0.28},{year:2020,x:0.48},{year:2026,x:0.62}] },
+      { id:'ar-waf',      label:'AWS Well-Architected checklist',      type:'E', yearVisible:2016, positions:[{year:2016,x:0.44},{year:2020,x:0.60},{year:2026,x:0.74}] },
+      { id:'ar-server',   label:'Serverless / edge patterns',          type:'E', yearVisible:2018, positions:[{year:2018,x:0.36},{year:2022,x:0.56},{year:2026,x:0.70}] },
+    ],
+    milestones:[
+      {year:2002,label:'SOA first systematises architectural patterns'},
+      {year:2006,label:'REST becomes dominant over SOAP'},
+      {year:2014,label:'Microservices coined — Netflix/Amazon publish patterns'},
+      {year:2016,label:'AWS Well-Architected Framework — architecture as checklist'},
+      {year:2020,label:'Serverless / edge become viable for production'},
+      {year:2023,label:'AI generates boilerplate — pattern selection remains human'},
+    ]
+  },
+  {
+    id:'frontend', label:'Frontend dev', color:'#6d28d9',
+    valueY:0.51,
+    positions:[{year:2000,x:0.10},{year:2005,x:0.15},{year:2010,x:0.25},{year:2013,x:0.40},{year:2016,x:0.56},{year:2020,x:0.68},{year:2026,x:0.80}],
+    desc:'Browser inconsistency made early frontend hard craft. jQuery → React → Tailwind → AI progressively standardised the work. Remaining craft is performance optimisation at scale and novel interaction design.',
+    stage: y=> y<2010?'Custom':y<2015?'Custom → Product':y<2022?'Product':'Product → Commodity',
+    components:[
+      { id:'fe-perf',     label:'Performance optimisation (CWV)',       type:'J', yearVisible:2000, positions:[{year:2000,x:0.14},{year:2015,x:0.28},{year:2026,x:0.42}] },
+      { id:'fe-a11y',     label:'Accessibility implementation',         type:'J', yearVisible:2005, positions:[{year:2005,x:0.16},{year:2015,x:0.30},{year:2026,x:0.44}] },
+      { id:'fe-jquery',   label:'jQuery / vanilla DOM',                 type:'E', yearVisible:2006, positions:[{year:2006,x:0.26},{year:2014,x:0.54},{year:2026,x:0.82}] },
+      { id:'fe-react',    label:'React / Vue / Svelte',                 type:'E', yearVisible:2013, positions:[{year:2013,x:0.28},{year:2018,x:0.52},{year:2026,x:0.74}] },
+      { id:'fe-next',     label:'Next.js / Astro (meta-frameworks)',    type:'E', yearVisible:2016, positions:[{year:2016,x:0.36},{year:2020,x:0.58},{year:2026,x:0.76}] },
+      { id:'fe-tailwind', label:'Tailwind CSS',                         type:'E', yearVisible:2017, positions:[{year:2017,x:0.38},{year:2021,x:0.62},{year:2026,x:0.80}] },
+      { id:'fe-ai',       label:'AI-generated UI (v0, Copilot)',        type:'E', yearVisible:2022, positions:[{year:2022,x:0.62},{year:2026,x:0.88}] },
+    ],
+    milestones:[
+      {year:2006,label:'jQuery — cross-browser DOM becomes trivial'},
+      {year:2010,label:'Responsive web design forces full rethink'},
+      {year:2013,label:'Bootstrap 3 + React — component model arrives'},
+      {year:2016,label:'Next.js — SSR + routing become standard patterns'},
+      {year:2017,label:'Tailwind — utility-first eliminates bespoke CSS'},
+      {year:2022,label:'GitHub Copilot + v0 — AI writes production UI'},
+    ]
+  },
+  {
+    id:'backend', label:'Backend dev', color:'#0e7490',
+    valueY:0.81,
+    positions:[{year:2000,x:0.08},{year:2005,x:0.14},{year:2008,x:0.27},{year:2012,x:0.45},{year:2016,x:0.58},{year:2020,x:0.68},{year:2026,x:0.80}],
+    desc:'Rails collapsed years of bespoke work overnight. Package managers, headless CMS, low-code backends (Supabase, Firebase) commoditised entire categories. AI-generated backend is now production-viable for standard CRUD patterns.',
+    stage: y=> y<2007?'Custom':y<2013?'Custom → Product':y<2020?'Product':'Product → Commodity',
+    components:[
+      { id:'be-domain',  label:'Domain logic & business rules',         type:'J', yearVisible:2000, positions:[{year:2000,x:0.08},{year:2026,x:0.12}] },
+      { id:'be-integ',   label:'Systems integration & edge cases',      type:'J', yearVisible:2000, positions:[{year:2000,x:0.10},{year:2026,x:0.18}] },
+      { id:'be-rails',   label:'MVC frameworks (Rails, Django)',         type:'E', yearVisible:2005, positions:[{year:2005,x:0.24},{year:2012,x:0.46},{year:2026,x:0.70}] },
+      { id:'be-rest',    label:'REST API layer',                         type:'E', yearVisible:2006, positions:[{year:2006,x:0.26},{year:2014,x:0.52},{year:2026,x:0.76}] },
+      { id:'be-auth',    label:'Auth (OAuth, JWT, Auth0)',               type:'E', yearVisible:2010, positions:[{year:2010,x:0.34},{year:2016,x:0.56},{year:2026,x:0.82}] },
+      { id:'be-cms',     label:'Headless CMS (Contentful, Sanity)',      type:'E', yearVisible:2015, positions:[{year:2015,x:0.50},{year:2020,x:0.70},{year:2026,x:0.86}] },
+      { id:'be-baas',    label:'BaaS (Supabase, Firebase)',              type:'E', yearVisible:2017, positions:[{year:2017,x:0.54},{year:2021,x:0.72},{year:2026,x:0.90}] },
+      { id:'be-aigen',   label:'AI-generated CRUD (Copilot, Claude)',    type:'E', yearVisible:2022, positions:[{year:2022,x:0.68},{year:2026,x:0.88}] },
+    ],
+    milestones:[
+      {year:2005,label:'Ruby on Rails — convention over configuration'},
+      {year:2008,label:'Node.js — JS on server; npm ecosystem explodes'},
+      {year:2012,label:'REST + JSON APIs become universal contract'},
+      {year:2016,label:'GraphQL rises as flexible API alternative'},
+      {year:2019,label:'Supabase / Firebase mature — full backends as commodity'},
+      {year:2023,label:'GPT-4 / Claude write production backend reliably'},
+    ]
+  },
+  {
+    id:'delivery', label:'Delivery / PM', color:'#166534',
+    valueY:0.24,
+    positions:[{year:2000,x:0.08},{year:2008,x:0.17},{year:2012,x:0.42},{year:2016,x:0.62},{year:2020,x:0.75},{year:2026,x:0.86}],
+    desc:'Waterfall dominated until Agile adoption hit ~2009. Jira standardised tracking. "We do Agile" is hygiene now. Delivery methodology is fully commoditised — execution is tooled, judgment in risk management survives.',
+    stage: y=> y<2009?'Custom':y<2014?'Custom → Product':y<2019?'Product':'Commodity',
+    components:[
+      { id:'dm-risk',     label:'Risk & dependency management',         type:'J', yearVisible:2000, positions:[{year:2000,x:0.10},{year:2026,x:0.16}] },
+      { id:'dm-stakehol', label:'Client expectation management',        type:'J', yearVisible:2000, positions:[{year:2000,x:0.08},{year:2026,x:0.12}] },
+      { id:'dm-scrum',    label:'Scrum framework',                      type:'E', yearVisible:2005, positions:[{year:2005,x:0.22},{year:2012,x:0.50},{year:2026,x:0.82}] },
+      { id:'dm-kanban',   label:'Kanban',                               type:'E', yearVisible:2008, positions:[{year:2008,x:0.24},{year:2014,x:0.52},{year:2026,x:0.84}] },
+      { id:'dm-jira',     label:'Jira / Linear (issue tracking)',        type:'E', yearVisible:2006, positions:[{year:2006,x:0.30},{year:2013,x:0.58},{year:2026,x:0.86}] },
+      { id:'dm-safe',     label:'SAFe / scaled Agile',                  type:'E', yearVisible:2014, positions:[{year:2014,x:0.40},{year:2020,x:0.60},{year:2026,x:0.74}] },
+      { id:'dm-aipm',     label:'AI sprint planning & reporting',        type:'E', yearVisible:2023, positions:[{year:2023,x:0.52},{year:2026,x:0.72}] },
+    ],
+    milestones:[
+      {year:2001,label:'Agile Manifesto — ignored by agencies for years'},
+      {year:2006,label:'Jira reaches critical agency adoption'},
+      {year:2009,label:'Scrum crosses the chasm in agencies'},
+      {year:2016,label:'SAFe emerges for large enterprise clients'},
+      {year:2020,label:'COVID → async-first delivery becomes permanent'},
+      {year:2024,label:'AI-assisted sprint planning and reporting matures'},
+    ]
+  },
+  {
+    id:'infra', label:'Infrastructure', color:'#92400e',
+    valueY:0.93,
+    positions:[{year:2000,x:0.10},{year:2005,x:0.18},{year:2008,x:0.32},{year:2012,x:0.52},{year:2016,x:0.68},{year:2020,x:0.82},{year:2026,x:0.93}],
+    desc:'From owned servers to fully invisible managed infrastructure. The progression was rapid and decisive. Any agency billing a premium for standard cloud deployments is selling commodity at custom pricing.',
+    stage: y=> y<2008?'Custom':y<2014?'Custom → Product':y<2019?'Product':'Commodity',
+    components:[
+      { id:'in-security', label:'Cloud security & compliance',          type:'J', yearVisible:2008, positions:[{year:2008,x:0.14},{year:2016,x:0.22},{year:2026,x:0.34}] },
+      { id:'in-arch',     label:'Cloud architecture design',            type:'J', yearVisible:2010, positions:[{year:2010,x:0.18},{year:2018,x:0.32},{year:2026,x:0.44}] },
+      { id:'in-aws',      label:'AWS / Azure / GCP provisioning',       type:'E', yearVisible:2008, positions:[{year:2008,x:0.34},{year:2014,x:0.58},{year:2026,x:0.88}] },
+      { id:'in-docker',   label:'Docker / containerisation',            type:'E', yearVisible:2014, positions:[{year:2014,x:0.34},{year:2018,x:0.58},{year:2026,x:0.84}] },
+      { id:'in-k8s',      label:'Kubernetes orchestration',             type:'E', yearVisible:2016, positions:[{year:2016,x:0.40},{year:2020,x:0.62},{year:2026,x:0.78}] },
+      { id:'in-iac',      label:'Terraform / IaC',                      type:'E', yearVisible:2016, positions:[{year:2016,x:0.44},{year:2020,x:0.66},{year:2026,x:0.82}] },
+      { id:'in-paas',     label:'Vercel / Netlify / Railway',           type:'E', yearVisible:2018, positions:[{year:2018,x:0.60},{year:2022,x:0.82},{year:2026,x:0.94}] },
+    ],
+    milestones:[
+      {year:2006,label:'AWS S3 + EC2 — cloud available but niche'},
+      {year:2010,label:'Heroku — first truly developer-friendly PaaS'},
+      {year:2014,label:'Docker — containerisation goes mainstream'},
+      {year:2016,label:'Kubernetes — de facto orchestration standard'},
+      {year:2018,label:'Terraform matures — IaC becomes standard practice'},
+      {year:2019,label:'Vercel + Netlify — deployment is one-click commodity'},
+    ]
+  }
+];
+
+// ─── CANVAS ──────────────────────────────────────────────────────────────────
+
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+let W, H, DPR;
+let currentYear = 2026;
+
+const PL=56, PR=20, PT=66, PB=40;
+function mX(nx){ return PL + nx*(W-PL-PR); }
+function mY(ny){ return PT + ny*(H-PT-PB); }
+function lerp(a,b,t){ return a+(b-a)*t; }
+
+function getX(positions, year){
+  const pts = positions;
+  if(!pts||!pts.length) return 0.1;
+  if(year<=pts[0].year) return pts[0].x;
+  if(year>=pts[pts.length-1].year) return pts[pts.length-1].x;
+  for(let i=0;i<pts.length-1;i++){
+    if(year>=pts[i].year && year<=pts[i+1].year){
+      const t=(year-pts[i].year)/(pts[i+1].year-pts[i].year);
+      return lerp(pts[i].x,pts[i+1].x,t);
+    }
+  }
+  return pts[0].x;
+}
+
+function resize(){
+  DPR=window.devicePixelRatio||1;
+  const wrap=document.querySelector('.map-wrap');
+  W=wrap.clientWidth; H=wrap.clientHeight;
+  canvas.width=W*DPR; canvas.height=H*DPR;
+  ctx.setTransform(DPR,0,0,DPR,0,0);
+  draw(currentYear);
+}
+
+function rr(x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y);
+  ctx.quadraticCurveTo(x+w,y,x+w,y+r);
+  ctx.lineTo(x+w,y+h-r);
+  ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+  ctx.lineTo(x+r,y+h);
+  ctx.quadraticCurveTo(x,y+h,x,y+h-r);
+  ctx.lineTo(x,y+r);
+  ctx.quadraticCurveTo(x,y,x+r,y);
+  ctx.closePath();
+}
+
+function drawCompNode(cx,cy,r,type,color){
+  if(type==='J'){
+    ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2);
+    ctx.fillStyle=color+'d0'; ctx.fill();
+    ctx.strokeStyle=color; ctx.lineWidth=1; ctx.stroke();
+  } else if(type==='E'){
+    const s=r*1.7;
+    ctx.beginPath(); ctx.rect(cx-s/2,cy-s/2,s,s);
+    ctx.fillStyle='rgba(255,255,255,0.92)'; ctx.fill();
+    ctx.strokeStyle=color+'cc'; ctx.lineWidth=1; ctx.stroke();
+  } else {
+    ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2);
+    ctx.fillStyle=color+'80'; ctx.fill();
+    ctx.strokeStyle=color; ctx.lineWidth=1; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx,cy,r*0.5,0,Math.PI*2);
+    ctx.fillStyle=color+'d0'; ctx.fill();
+  }
+}
+
+function draw(year){
+  ctx.clearRect(0,0,W,H);
+  ctx.globalAlpha=1;
+  ctx.setLineDash([]);
+  _compNodePositions=[];
+
+  // Stage bands
+  const bands=['rgba(26,24,20,0.016)','rgba(26,24,20,0.000)','rgba(26,24,20,0.016)','rgba(26,24,20,0.000)'];
+  for(let i=0;i<4;i++){
+    ctx.fillStyle=bands[i];
+    ctx.fillRect(mX(i*0.25),PT,mX((i+1)*0.25)-mX(i*0.25),H-PT-PB);
+  }
+
+  // Grid
+  ctx.strokeStyle='rgba(26,24,20,0.09)'; ctx.lineWidth=0.5;
+  for(let i=1;i<4;i++){
+    const x=mX(i*0.25);
+    ctx.beginPath(); ctx.moveTo(x,PT); ctx.lineTo(x,H-PB); ctx.stroke();
+  }
+  for(let i=1;i<=5;i++){
+    const y=mY(i/6);
+    ctx.beginPath(); ctx.moveTo(PL,y); ctx.lineTo(W-PR,y); ctx.stroke();
+  }
+
+  // Axes
+  ctx.strokeStyle='rgba(26,24,20,0.32)'; ctx.lineWidth=0.8;
+  ctx.beginPath(); ctx.moveTo(PL,PT-8); ctx.lineTo(PL,H-PB); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(PL,H-PB); ctx.lineTo(W-PR+8,H-PB); ctx.stroke();
+  ctx.fillStyle='rgba(26,24,20,0.32)';
+  ctx.beginPath(); ctx.moveTo(PL-3.5,PT-4); ctx.lineTo(PL,PT-13); ctx.lineTo(PL+3.5,PT-4); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(W-PR+2,H-PB-3.5); ctx.lineTo(W-PR+10,H-PB); ctx.lineTo(W-PR+2,H-PB+3.5); ctx.fill();
+
+  // Stage labels
+  ctx.font=`400 13px 'JetBrains Mono', monospace`;
+  ctx.fillStyle='rgba(26,24,20,0.62)'; ctx.textAlign='center';
+  ['Genesis','Custom','Product','Commodity'].forEach((lbl,i)=>{
+    ctx.fillText(lbl.toUpperCase(), mX(i*0.25+0.125), H-PB+24);
+  });
+
+  // Y axis label
+  ctx.save();
+  ctx.translate(17,H/2); ctx.rotate(-Math.PI/2);
+  ctx.textAlign='center';
+  ctx.font=`400 12px 'JetBrains Mono', monospace`;
+  ctx.fillStyle='rgba(26,24,20,0.55)';
+  ctx.fillText('VISIBILITY TO CLIENT',0,0);
+  ctx.restore();
+  ctx.font=`400 12px 'JetBrains Mono', monospace`;
+  ctx.fillStyle='rgba(26,24,20,0.52)'; ctx.textAlign='left';
+  ctx.fillText('visible',22,PT+10);
+  ctx.fillText('invisible',22,H-PB-8);
+
+  // Client need
+  const cnX=mX(CLIENT_X), cnY=mY(CLIENT_Y);
+  const cnW=200, cnH=34;
+  ctx.fillStyle='#faf9f6';
+  rr(cnX-cnW/2,cnY-cnH/2,cnW,cnH,3); ctx.fill();
+  ctx.strokeStyle='rgba(26,24,20,0.40)'; ctx.lineWidth=1;
+  rr(cnX-cnW/2,cnY-cnH/2,cnW,cnH,3); ctx.stroke();
+  ctx.font=`600 13px 'Playfair Display', serif`;
+  ctx.fillStyle='rgba(26,24,20,0.92)'; ctx.textAlign='center';
+  ctx.fillText('Client Need', cnX, cnY-3);
+  ctx.font=`italic 400 11px 'Playfair Display', serif`;
+  ctx.fillStyle='rgba(26,24,20,0.60)';
+  ctx.fillText('working digital product', cnX, cnY+12);
+
+  // Sub-needs
+  CLIENT_SUBNEEDS.forEach(cn=>{
+    const sx=mX(cn.x), sy=mY(cn.y);
+    const sw=94, sh=22;
+    const isHovCN = hovClientNeed===cn.id;
+    ctx.strokeStyle='rgba(26,24,20,0.18)'; ctx.lineWidth=0.6; ctx.setLineDash([2,4]);
+    ctx.beginPath(); ctx.moveTo(cnX,cnY+cnH/2); ctx.lineTo(sx,sy-sh/2); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle=isHovCN?'rgba(240,236,228,1.0)':'rgba(248,246,241,0.95)';
+    rr(sx-sw/2,sy-sh/2,sw,sh,2); ctx.fill();
+    ctx.strokeStyle=isHovCN?'rgba(26,24,20,0.40)':'rgba(26,24,20,0.24)';
+    ctx.lineWidth=isHovCN?1:0.6;
+    rr(sx-sw/2,sy-sh/2,sw,sh,2); ctx.stroke();
+    ctx.font=`italic 400 11px 'Playfair Display', serif`;
+    ctx.fillStyle=isHovCN?'rgba(26,24,20,0.92)':'rgba(26,24,20,0.72)';
+    ctx.textAlign='center';
+    ctx.fillText(cn.label, sx, sy+4);
+  });
+
+  // Disc → sub-need connectors — higher contrast, hover-aware
+  DISC.forEach(d=>{
+    const dx=mX(getX(d.positions,year)), dy=mY(d.valueY);
+    CLIENT_SUBNEEDS.forEach(cn=>{
+      if((CN_DISC_MAP[cn.id]||[]).includes(d.id)){
+        const sx=mX(cn.x), sy=mY(cn.y);
+        const isHovD = hovDisc===d.id;
+        const isHovCN = hovClientNeed===cn.id;
+        const highlight = isHovD || isHovCN;
+        ctx.strokeStyle = highlight ? d.color+'cc' : d.color+'70';
+        ctx.lineWidth = highlight ? 1.8 : 1.0;
+        ctx.setLineDash(highlight ? [] : [2,4]);
+        ctx.beginPath(); ctx.moveTo(sx,sy+11); ctx.lineTo(dx,dy-12); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    });
+  });
+
+  // Milestones — only for hovered or selected discipline to avoid visual noise
+  const milestoneDiscId = selDisc || hovDisc;
+  if(milestoneDiscId){
+    const md = DISC.find(d=>d.id===milestoneDiscId);
+    if(md){
+      md.milestones.filter(m=>m.year<=year&&m.year>=year-3).forEach(m=>{
+        const nx=getX(md.positions,m.year);
+        const mx2=mX(nx), my2=mY(md.valueY);
+        const alpha=Math.max(0,1-(year-m.year)/3.2)*0.85;
+        ctx.globalAlpha=alpha;
+        ctx.strokeStyle=md.color; ctx.lineWidth=0.6; ctx.setLineDash([1,3]);
+        ctx.beginPath(); ctx.moveTo(mx2,my2-12); ctx.lineTo(mx2,my2-24); ctx.stroke();
+        ctx.setLineDash([]);
+        const lbl=m.label.length>40?m.label.substring(0,38)+'…':m.label;
+        ctx.font=`italic 400 12px 'Playfair Display', serif`;
+        const tw=ctx.measureText(lbl).width;
+        ctx.fillStyle='rgba(248,246,241,0.97)';
+        rr(mx2-tw/2-6, my2-43, tw+12, 17, 3); ctx.fill();
+        ctx.fillStyle=md.color; ctx.textAlign='center';
+        ctx.fillText(lbl, mx2, my2-28);
+        ctx.globalAlpha=1;
+        ctx.setLineDash([]);
+      });
+    }
+  }
+
+  // Sub-component nodes — ONLY when discipline is selected
+  // Layout: spread nodes across the full map avoiding parent Y band
+  if(selDisc){
+    const d=DISC.find(d=>d.id===selDisc);
+    if(d){
+      const pdx=mX(getX(d.positions,year)), pdy=mY(d.valueY);
+      const visComps=d.components.filter(c=>c.yearVisible<=year);
+      const n=visComps.length;
+
+      // Compute node positions first so we can check collisions
+      const compNodes=visComps.map((c,vi)=>{
+        const cx2=mX(getX(c.positions,year));
+        // Spread vertically in a wider band: ±0.14 around parent, skip the parent row
+        const totalSpread=0.28;
+        const step=n>1?totalSpread/(n-1):0;
+        let cy2=mY(d.valueY - 0.14 + vi*step);
+        // Keep within map bounds
+        cy2=Math.max(PT+18, Math.min(H-PB-18, cy2));
+        return {c, cx2, cy2};
+      });
+
+      // Draw connector lines first (below nodes)
+      compNodes.forEach(({c,cx2,cy2})=>{
+        const isHovComp = hovComp && hovComp.id===c.id;
+        const isHovDisc2 = hovDisc===d.id;
+        const highlight = isHovComp || isHovDisc2;
+        ctx.strokeStyle = highlight ? d.color+'cc' : d.color+'50';
+        ctx.lineWidth = highlight ? 1.2 : 0.5;
+        ctx.beginPath(); ctx.moveTo(pdx,pdy); ctx.lineTo(cx2,cy2); ctx.stroke();
+      });
+
+      // Draw nodes
+      compNodes.forEach(({c,cx2,cy2})=>{
+        const isHovComp = hovComp && hovComp.id===c.id;
+        if(isHovComp){
+          ctx.beginPath(); ctx.arc(cx2,cy2,9,0,Math.PI*2);
+          ctx.fillStyle=d.color+'20'; ctx.fill();
+        }
+        drawCompNode(cx2,cy2,isHovComp?6:4.5,c.type,d.color);
+      });
+
+      // Draw labels — use full label, truncate only if very long, no overlap via offset
+      // Sort by cy2 to assign vertical slots
+      const sorted=[...compNodes].sort((a,b)=>a.cy2-b.cy2);
+      const FONT_SIZE=13;
+      const LINE_H=18;
+      ctx.font=`italic 400 ${FONT_SIZE}px 'Playfair Display', serif`;
+
+      // Resolve vertical label collisions: push each label down if it would overlap the previous
+      const labelYs=[];
+      sorted.forEach(({c,cx2,cy2},i)=>{
+        const lbl=c.label;
+        const tw=ctx.measureText(lbl).width;
+        const pillW=tw+16, pillH=LINE_H;
+        // Desired: above node
+        let ly=cy2-7;
+        // Clamp to map
+        ly=Math.max(PT+FONT_SIZE+4, Math.min(H-PB-4, ly));
+        // Push down if overlaps previous label in sorted order
+        if(i>0){
+          const prev=labelYs[i-1];
+          if(ly-pillH < prev.ly+4){
+            ly=prev.ly+pillH+4;
+          }
+        }
+        labelYs.push({cx2,cy2,lbl,tw,pillW,pillH,ly});
+      });
+
+      // Draw labels
+      labelYs.forEach(({cx2,cy2,lbl,tw,pillW,pillH,ly})=>{
+        const isHovComp = hovComp && hovComp.label===lbl;
+        // Leader line from label to node if displaced
+        if(Math.abs(ly - (cy2-7)) > 8){
+          ctx.strokeStyle='rgba(26,24,20,0.20)';
+          ctx.lineWidth=0.5;
+          ctx.beginPath(); ctx.moveTo(cx2,cy2-6); ctx.lineTo(cx2,ly+2); ctx.stroke();
+        }
+        ctx.fillStyle=isHovComp?'rgba(248,246,241,1.0)':'rgba(248,246,241,0.95)';
+        rr(cx2-pillW/2, ly-pillH, pillW, pillH, 3); ctx.fill();
+        if(isHovComp){
+          ctx.strokeStyle='rgba(26,24,20,0.22)'; ctx.lineWidth=0.5;
+          rr(cx2-pillW/2, ly-pillH, pillW, pillH, 3); ctx.stroke();
+        }
+        ctx.fillStyle=isHovComp?'rgba(26,24,20,0.95)':'rgba(26,24,20,0.80)';
+        ctx.font=`italic 400 ${FONT_SIZE}px 'Playfair Display', serif`;
+        ctx.textAlign='center';
+        ctx.fillText(lbl, cx2, ly-3);
+      });
+
+      // Store computed positions for hit-testing
+      _compNodePositions = compNodes.map(({c,cx2,cy2})=>({c,cx2,cy2,disc:d}));
+    }
+  } else {
+    _compNodePositions = [];
+  }
+
+  // Trail
+  const trailId=selDisc||hovDisc;
+  if(trailId){
+    const d=DISC.find(d=>d.id===trailId);
+    if(d){
+      const minY=d.positions[0].year, maxY=d.positions[d.positions.length-1].year;
+      ctx.strokeStyle=d.color+'55'; ctx.lineWidth=1; ctx.setLineDash([3,5]);
+      ctx.beginPath();
+      for(let y2=minY;y2<=Math.min(year,maxY);y2++){
+        const px=mX(getX(d.positions,y2)), py=mY(d.valueY);
+        if(y2===minY) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+  }
+
+  // Discipline nodes — collect positions first for label stagger
+  const discPositions = DISC.map(d=>({
+    d,
+    cx: mX(getX(d.positions,year)),
+    cy: mY(d.valueY),
+    isSel: d.id===selDisc,
+    isHov: d.id===hovDisc,
+  }));
+
+  // Draw circles first (all), then labels on top (to avoid label-behind-circle issues)
+  discPositions.forEach(({d,cx,cy,isSel,isHov})=>{
+    const r=isSel?9.5:isHov?8.5:7.5;
+    if(isSel){
+      ctx.beginPath(); ctx.arc(cx,cy,r+6,0,Math.PI*2);
+      ctx.fillStyle=d.color+'18'; ctx.fill();
+    }
+    if(isSel||isHov){
+      ctx.beginPath(); ctx.arc(cx,cy,r+2.5,0,Math.PI*2);
+      ctx.fillStyle=d.color+'28'; ctx.fill();
+    }
+    ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2);
+    ctx.fillStyle=d.color;
+    ctx.globalAlpha=isSel?1:isHov?0.90:0.80;
+    ctx.fill(); ctx.globalAlpha=1;
+    if(isSel||isHov){
+      ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2);
+      ctx.strokeStyle='rgba(255,255,255,0.75)'; ctx.lineWidth=1.5; ctx.stroke();
+    }
+  });
+
+  // Labels — stagger vertically when two nodes share a similar X position on the same Y row
+  // Build a list of label placements, then resolve collisions
+  const labelItems = discPositions.map(({d,cx,cy,isSel,isHov})=>{
+    const r=isSel?9.5:isHov?8.5:7.5;
+    ctx.font=`${isSel?'600':'400'} 14px 'Playfair Display', serif`;
+    const tw=ctx.measureText(d.label).width;
+    return {d,cx,cy,r,isSel,tw,lw:tw+14,lh:18};
+  });
+
+  // Assign label Y: default is above the node; if another label on same row overlaps, push further up
+  const placed=[];
+  labelItems.forEach(item=>{
+    const baseY = item.cy - item.r - 10;
+    let ly = baseY;
+    // Check against already placed labels with similar Y (within 30px) and overlapping X
+    placed.forEach(p=>{
+      if(Math.abs(p.cy - item.cy) < 32){
+        const xOverlap = Math.abs(p.cx - item.cx) < (p.lw/2 + item.lw/2 + 6);
+        if(xOverlap){
+          // stagger: place this one higher
+          ly = Math.min(ly, p.ly - 18);
+        }
+      }
+    });
+    item.ly = ly;
+    placed.push({cx:item.cx, cy:item.cy, lw:item.lw, ly:item.ly});
+  });
+
+  labelItems.forEach(({d,cx,isSel,tw,lw,lh,ly})=>{
+    ctx.font=`${isSel?'600':'400'} 14px 'Playfair Display', serif`;
+    ctx.fillStyle='rgba(248,246,241,0.95)';
+    rr(cx-lw/2, ly-15, lw, lh, 3); ctx.fill();
+    ctx.fillStyle=isSel?d.color:'rgba(26,24,20,0.88)';
+    ctx.textAlign='center';
+    ctx.fillText(d.label, cx, ly);
+  });
+}
+
+// ─── INTERACTION ─────────────────────────────────────────────────────────────
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
+
+let hovDisc = null;
+let selDisc = null;
+let hovComp = null;          // hovered sub-component {id, label}
+let hovClientNeed = null;    // hovered client sub-need id
+let _compNodePositions = []; // [{c, cx2, cy2, disc}] — updated each draw
+
+// ─── HIT TESTING ─────────────────────────────────────────────────────────────
+
+function discAt(mx,my){
+  let found=null,minD=22;
+  DISC.forEach(d=>{
+    const cx=mX(getX(d.positions,currentYear)),cy=mY(d.valueY);
+    const dist=Math.hypot(mx-cx,my-cy);
+    if(dist<minD){minD=dist;found=d;}
+  });
+  return found;
+}
+
+function compAt(mx,my){
+  let found=null,minD=18;
+  _compNodePositions.forEach(({c,cx2,cy2})=>{
+    const dist=Math.hypot(mx-cx2,my-cy2);
+    if(dist<minD){minD=dist;found=c;}
+  });
+  return found;
+}
+
+function clientNeedAt(mx,my){
+  const sw=47, sh=11; // half-dimensions of sub-need pill
+  for(const cn of CLIENT_SUBNEEDS){
+    const sx=mX(cn.x), sy=mY(cn.y);
+    if(mx>=sx-sw && mx<=sx+sw && my>=sy-sh && my<=sy+sh) return cn;
+  }
+  return null;
+}
+
+// ─── TOOLTIP ─────────────────────────────────────────────────────────────────
+
+const tooltip = document.createElement('div');
+tooltip.style.cssText=`
+  position:absolute;
+  pointer-events:none;
+  background:rgba(26,24,20,0.92);
+  color:rgba(248,246,241,0.90);
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:12px;
+  line-height:1.5;
+  padding:7px 12px;
+  border-radius:4px;
+  max-width:240px;
+  white-space:normal;
+  word-wrap:break-word;
+  opacity:0;
+  transition:opacity 0.15s;
+  z-index:200;
+  box-shadow:0 4px 16px rgba(26,24,20,0.22);
+  pointer-events:none;
+`;
+document.querySelector('.map-wrap').appendChild(tooltip);
+
+let tooltipTimer=null;
+function showTooltip(text, ex, ey){
+  clearTimeout(tooltipTimer);
+  tooltip.textContent=text;
+  tooltip.style.opacity='1';
+  // Position near cursor, keep within bounds
+  const wrap=document.querySelector('.map-wrap');
+  const ww=wrap.clientWidth, wh=wrap.clientHeight;
+  let tx=ex+16, ty=ey-10;
+  tooltip.style.left=tx+'px'; tooltip.style.top=ty+'px';
+  // After placing, check right edge
+  const tw=tooltip.offsetWidth;
+  if(tx+tw>ww-10) tx=ex-tw-10;
+  if(ty+tooltip.offsetHeight>wh-10) ty=ey-tooltip.offsetHeight-8;
+  tooltip.style.left=Math.max(4,tx)+'px';
+  tooltip.style.top=Math.max(4,ty)+'px';
+}
+function hideTooltip(){
+  tooltipTimer=setTimeout(()=>{tooltip.style.opacity='0';},80);
+}
+
+// ─── INTERACTION ─────────────────────────────────────────────────────────────
+
+canvas.addEventListener('mousemove',e=>{
+  const r=canvas.getBoundingClientRect();
+  const sx=W/r.width, sy=H/r.height;
+  const mx=(e.clientX-r.left)*sx, my=(e.clientY-r.top)*sy;
+  // Client-relative position for tooltip
+  const ex=e.clientX-r.left, ey=e.clientY-r.top;
+
+  // Priority: sub-component > discipline > client need
+  const foundComp = selDisc ? compAt(mx,my) : null;
+  const foundDisc = foundComp ? null : discAt(mx,my);
+  const foundCN   = (!foundComp && !foundDisc) ? clientNeedAt(mx,my) : null;
+
+  const newHovComp = foundComp ? foundComp : null;
+  const newHovDisc = foundDisc ? foundDisc.id : null;
+  const newHovCN   = foundCN ? foundCN.id : null;
+
+  let changed = false;
+  if(newHovComp !== hovComp){ hovComp=newHovComp; changed=true; }
+  if(newHovDisc !== hovDisc){ hovDisc=newHovDisc; changed=true; }
+  if(newHovCN !== hovClientNeed){ hovClientNeed=newHovCN; changed=true; }
+
+  if(changed) draw(currentYear);
+
+  // Cursor
+  canvas.style.cursor=(foundComp||foundDisc||foundCN)?'pointer':'default';
+
+  // Tooltip — show for sub-components (full label) and client needs (description)
+  if(foundComp){
+    showTooltip(foundComp.label, ex, ey);
+  } else if(foundCN){
+    showTooltip(foundCN.label, ex, ey);
+  } else if(foundDisc){
+    hideTooltip();
+  } else {
+    hideTooltip();
+  }
+});
+
+canvas.addEventListener('mouseleave',()=>{
+  hovDisc=null; hovComp=null; hovClientNeed=null;
+  canvas.style.cursor='default';
+  hideTooltip();
+  draw(currentYear);
+});
+
+canvas.addEventListener('click',e=>{
+  const r=canvas.getBoundingClientRect();
+  const sx=W/r.width, sy=H/r.height;
+  const mx=(e.clientX-r.left)*sx, my=(e.clientY-r.top)*sy;
+  const foundComp = selDisc ? compAt(mx,my) : null;
+  if(foundComp) return; // clicking sub-component does nothing extra
+  const found=discAt(mx,my);
+  if(found){ if(selDisc===found.id) closePanel(); else openPanel(found); }
+  else if(selDisc) closePanel();
+});
+
+// ─── PANEL ───────────────────────────────────────────────────────────────────
+
+function stageStr(d,year){
+  const nx=getX(d.positions,year);
+  let evo='Genesis';
+  if(nx>=0.77)evo='Commodity';
+  else if(nx>=0.52)evo='Product';
+  else if(nx>=0.27)evo='Custom';
+  return `${year} · ${d.stage(year)} · currently ${evo}`;
+}
+
+const TYPE_ICON={
+  J:`<svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4.5" fill="#92400e" opacity="0.82"/></svg>`,
+  E:`<svg width="10" height="10" viewBox="0 0 10 10"><rect x="1" y="1" width="8" height="8" rx="1" fill="none" stroke="#1e4d7a" stroke-width="1.2"/></svg>`,
+  B:`<svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4.5" fill="#92400e" opacity="0.6"/><circle cx="5" cy="5" r="2.2" fill="#1e4d7a" opacity="0.75"/></svg>`,
+};
+const TYPE_LABEL={J:'Judgment',E:'Execution',B:'Both'};
+
+function renderPanel(d,year){
+  document.getElementById('p-name').textContent=d.label;
+  document.getElementById('p-stage').textContent=stageStr(d,year);
+  document.getElementById('p-desc').textContent=d.desc;
+  document.getElementById('p-comp-year').textContent=`visible in ${year}`;
+
+  const cl=document.getElementById('p-comps'); cl.innerHTML='';
+  d.components.filter(c=>c.yearVisible<=year).forEach(c=>{
+    const ex=getX(c.positions,year);
+    let evo='Genesis';
+    if(ex>=0.77)evo='Commodity'; else if(ex>=0.52)evo='Product'; else if(ex>=0.27)evo='Custom';
+    const el=document.createElement('div'); el.className='comp-row';
+    el.innerHTML=`<span class="cicon">${TYPE_ICON[c.type]||TYPE_ICON.B}</span><span class="clabel">${c.label}</span><span class="ctype">${TYPE_LABEL[c.type]||'Both'}</span><span class="cstage">${evo}</span>`;
+    cl.appendChild(el);
+  });
+
+  const ml=document.getElementById('p-miles'); ml.innerHTML='';
+  d.milestones.forEach(m=>{
+    const el=document.createElement('div'); el.className='ms-row';
+    el.innerHTML=`<span class="ms-year">${m.year}</span><span class="ms-label">${m.label}</span>`;
+    ml.appendChild(el);
+  });
+}
+
+function openPanel(d){
+  selDisc=d.id; draw(currentYear);
+  renderPanel(d,currentYear);
+  document.getElementById('panel').classList.add('open');
+}
+function closePanel(){
+  selDisc=null;
+  document.getElementById('panel').classList.remove('open');
+  draw(currentYear);
+}
+document.getElementById('p-close').addEventListener('click',closePanel);
+
+// ─── SLIDER ──────────────────────────────────────────────────────────────────
+
+document.getElementById('slider').addEventListener('input',function(){
+  currentYear=parseInt(this.value);
+  document.getElementById('ynl').textContent=currentYear;
+  if(selDisc){
+    const d=DISC.find(d=>d.id===selDisc);
+    if(d) renderPanel(d,currentYear);
+  }
+  draw(currentYear);
+});
+
+document.getElementById('hint-close').addEventListener('click',()=>{
+  document.getElementById('hint').classList.add('gone');
+});
+
+// ─── FOOTER LEGEND ───────────────────────────────────────────────────────────
+
+const lf=document.getElementById('map-footer');
+const legWrap=document.createElement('div');
+legWrap.style.cssText='display:flex;flex-wrap:wrap;gap:4px 12px;flex:1';
+DISC.forEach(d=>{
+  const el=document.createElement('div'); el.className='leg';
+  el.innerHTML=`<span class="leg-dot" style="background:${d.color}"></span>${d.label}`;
+  el.addEventListener('click',()=>openPanel(d));
+  legWrap.appendChild(el);
+});
+lf.insertBefore(legWrap,lf.firstChild);
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+
+window.addEventListener('resize',resize);
+resize();
+
+// Open UX after short delay
+setTimeout(()=>{
+  const d=DISC.find(d=>d.id==='ux');
+  if(d) openPanel(d);
+},350);
+</script>
+</body>
+</html>
