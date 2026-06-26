@@ -217,8 +217,16 @@ input[type=range]::-moz-range-thumb {
 
 .map-wrap {
   flex: 1;
+  display: flex;
+  flex-direction: row;
+  overflow: hidden;
+  min-height: 0;
+}
+.map-canvas-area {
+  flex: 1;
   position: relative;
   overflow: hidden;
+  min-width: 0;
 }
 canvas {
   display: block;
@@ -231,20 +239,54 @@ canvas {
 
 /* ── SIDE PANEL ── */
 #panel {
-  position: absolute;
-  top: 0; right: 0;
-  width: 300px;
+  position: relative;
+  width: 320px;
+  flex-shrink: 0;
   height: 100%;
   background: var(--surface);
   border-left: 0.5px solid var(--border2);
-  transform: translateX(100%);
-  transition: transform 0.22s cubic-bezier(0.4,0,0.2,1);
-  z-index: 50;
   display: flex;
   flex-direction: column;
-  box-shadow: -12px 0 40px rgba(26,24,20,0.08);
+  box-shadow: -1px 0 0 rgba(26,24,20,0.03);
 }
-#panel.open { transform: translateX(0); }
+
+/* Empty state — shown when nothing is selected, so the panel still occupies
+   its own space and the graph is never covered */
+.panel-empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 40px 30px;
+  text-align: center;
+}
+.panel-empty svg { opacity: 0.32; }
+.panel-empty-title {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--ink2);
+  line-height: 1.4;
+}
+.panel-empty-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink4);
+  line-height: 1.7;
+  max-width: 220px;
+}
+.panel-content {
+  display: none;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+#panel.open .panel-empty { display: none; }
+#panel.open .panel-content { display: flex; }
 
 .ph {
   padding: 18px 20px 14px;
@@ -459,6 +501,18 @@ canvas {
   color: var(--ink4);
   letter-spacing: 0.04em;
 }
+
+@media (max-width: 760px) {
+  .map-wrap { flex-direction: column; }
+  #panel {
+    width: 100%;
+    flex-shrink: 0;
+    height: 38%;
+    border-left: none;
+    border-top: 0.5px solid var(--border2);
+  }
+  .map-canvas-area { flex: 1; min-height: 0; }
+}
 </style>
 </head>
 <body>
@@ -490,45 +544,61 @@ canvas {
   </div>
 
   <div class="map-wrap">
-    <canvas id="c"></canvas>
+    <div class="map-canvas-area">
+      <canvas id="c"></canvas>
 
-    <div id="hint">
-      <span>↗&nbsp; Click any discipline to explore its sub-components</span>
-      <button id="hint-close">✕</button>
+      <div id="hint">
+        <span>↗&nbsp; Click any discipline to explore its sub-components</span>
+        <button id="hint-close">✕</button>
+      </div>
     </div>
 
     <div id="panel">
-      <div class="ph">
-        <div>
-          <div class="ph-disc-label">Discipline</div>
-          <div class="ph-name" id="p-name"></div>
-          <div class="ph-stage" id="p-stage"></div>
-        </div>
-        <button class="ph-close" id="p-close">✕</button>
+      <div class="panel-empty">
+        <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+          <circle cx="17" cy="17" r="6" stroke="rgba(26,24,20,0.5)" stroke-width="1.2"/>
+          <circle cx="6" cy="24" r="2.4" stroke="rgba(26,24,20,0.5)" stroke-width="1.1"/>
+          <circle cx="28" cy="9" r="2.4" stroke="rgba(26,24,20,0.5)" stroke-width="1.1"/>
+          <line x1="12" y1="20" x2="7.6" y2="22.4" stroke="rgba(26,24,20,0.4)" stroke-width="0.8"/>
+          <line x1="22" y1="14" x2="26.4" y2="10.8" stroke="rgba(26,24,20,0.4)" stroke-width="0.8"/>
+        </svg>
+        <div class="panel-empty-title">Nothing selected yet</div>
+        <div class="panel-empty-sub">Click any discipline node on the map to see its sub-components, judgment vs. execution split, and milestones here</div>
       </div>
-      <div class="panel-body">
-        <div class="panel-legend">
-          <div class="pl-item">
-            <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4.5" fill="#92400e" opacity="0.82"/></svg>
-            Judgment
+
+      <div class="panel-content">
+        <div class="ph">
+          <div>
+            <div class="ph-disc-label">Discipline</div>
+            <div class="ph-name" id="p-name"></div>
+            <div class="ph-stage" id="p-stage"></div>
           </div>
-          <div class="pl-item">
-            <svg width="10" height="10" viewBox="0 0 10 10"><rect x="1" y="1" width="8" height="8" rx="1" fill="none" stroke="#1e4d7a" stroke-width="1.2"/></svg>
-            Execution
-          </div>
-          <div class="pl-item">
-            <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4.5" fill="#92400e" opacity="0.6"/><circle cx="5" cy="5" r="2.2" fill="#1e4d7a" opacity="0.75"/></svg>
-            Both
-          </div>
+          <button class="ph-close" id="p-close">✕</button>
         </div>
-        <div class="pdesc" id="p-desc"></div>
-        <div class="psec">
-          <div class="psec-title">Sub-components <span id="p-comp-year" style="color:var(--ink4)"></span></div>
-          <div id="p-comps"></div>
-        </div>
-        <div class="psec" style="border-top:0.5px solid var(--border)">
-          <div class="psec-title">Key milestones</div>
-          <div id="p-miles"></div>
+        <div class="panel-body">
+          <div class="panel-legend">
+            <div class="pl-item">
+              <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4.5" fill="#92400e" opacity="0.82"/></svg>
+              Judgment
+            </div>
+            <div class="pl-item">
+              <svg width="10" height="10" viewBox="0 0 10 10"><rect x="1" y="1" width="8" height="8" rx="1" fill="none" stroke="#1e4d7a" stroke-width="1.2"/></svg>
+              Execution
+            </div>
+            <div class="pl-item">
+              <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4.5" fill="#92400e" opacity="0.6"/><circle cx="5" cy="5" r="2.2" fill="#1e4d7a" opacity="0.75"/></svg>
+              Both
+            </div>
+          </div>
+          <div class="pdesc" id="p-desc"></div>
+          <div class="psec">
+            <div class="psec-title">Sub-components <span id="p-comp-year" style="color:var(--ink4)"></span></div>
+            <div id="p-comps"></div>
+          </div>
+          <div class="psec" style="border-top:0.5px solid var(--border)">
+            <div class="psec-title">Key milestones</div>
+            <div id="p-miles"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -822,7 +892,7 @@ function getX(positions, year){
 
 function resize(){
   DPR=window.devicePixelRatio||1;
-  const wrap=document.querySelector('.map-wrap');
+  const wrap=document.querySelector('.map-canvas-area');
   W=wrap.clientWidth; H=wrap.clientHeight;
   canvas.width=W*DPR; canvas.height=H*DPR;
   ctx.setTransform(DPR,0,0,DPR,0,0);
@@ -840,6 +910,30 @@ function rr(x,y,w,h,r){
   ctx.lineTo(x,y+r);
   ctx.quadraticCurveTo(x,y,x+r,y);
   ctx.closePath();
+}
+
+// Generic text-label collision avoidance: every visible label is registered as a
+// rect in `placedRects`; new labels search for the nearest free vertical slot
+// before being drawn, so currently-visible labels never overlap one another.
+function rectsOverlap(a,b,pad){
+  pad = pad===undefined?2:pad;
+  return !(a.x2+pad < b.x1 || b.x2+pad < a.x1 || a.y2+pad < b.y1 || b.y2+pad < a.y1);
+}
+function findFreeTop(placedRects, cx, desiredTop, w, h, minY, maxY){
+  const make=(top)=>({x1:cx-w/2,x2:cx+w/2,y1:top,y2:top+h});
+  let top=Math.max(minY, Math.min(maxY-h, desiredTop));
+  let cand=make(top);
+  if(!placedRects.some(r=>rectsOverlap(cand,r))) return top;
+  const step=6;
+  for(let dist=step; dist<=(maxY-minY); dist+=step){
+    for(const dir of [-1,1]){
+      const t2=top+dir*dist;
+      if(t2<minY || t2+h>maxY) continue;
+      cand=make(t2);
+      if(!placedRects.some(r=>rectsOverlap(cand,r))) return t2;
+    }
+  }
+  return top;
 }
 
 function drawCompNode(cx,cy,r,type,color){
@@ -866,6 +960,7 @@ function draw(year){
   ctx.globalAlpha=1;
   ctx.setLineDash([]);
   _compNodePositions=[];
+  const placedRects=[]; // bounding boxes of all currently-drawn labels, for overlap avoidance
 
   // Stage bands
   const bands=['rgba(26,24,20,0.016)','rgba(26,24,20,0.000)','rgba(26,24,20,0.016)','rgba(26,24,20,0.000)'];
@@ -926,6 +1021,7 @@ function draw(year){
   ctx.font=`italic 400 11px 'Playfair Display', serif`;
   ctx.fillStyle='rgba(26,24,20,0.60)';
   ctx.fillText('working digital product', cnX, cnY+12);
+  placedRects.push({x1:cnX-cnW/2,x2:cnX+cnW/2,y1:cnY-cnH/2,y2:cnY+cnH/2});
 
   // Sub-needs
   CLIENT_SUBNEEDS.forEach(cn=>{
@@ -944,6 +1040,7 @@ function draw(year){
     ctx.fillStyle=isHovCN?'rgba(26,24,20,0.92)':'rgba(26,24,20,0.72)';
     ctx.textAlign='center';
     ctx.fillText(cn.label, sx, sy+4);
+    placedRects.push({x1:sx-sw/2,x2:sx+sw/2,y1:sy-sh/2,y2:sy+sh/2});
   });
 
   // Disc → sub-need connectors — higher contrast, hover-aware
@@ -955,10 +1052,11 @@ function draw(year){
         const isHovD = hovDisc===d.id;
         const isHovCN = hovClientNeed===cn.id;
         const highlight = isHovD || isHovCN;
-        ctx.strokeStyle = highlight ? d.color+'cc' : d.color+'70';
-        ctx.lineWidth = highlight ? 1.8 : 1.0;
+        const dimmed = selDisc && d.id!==selDisc && !highlight;
+        ctx.strokeStyle = highlight ? d.color+'cc' : dimmed ? d.color+'28' : d.color+'70';
+        ctx.lineWidth = highlight ? 1.8 : dimmed ? 0.6 : 1.0;
         ctx.setLineDash(highlight ? [] : [2,4]);
-        ctx.beginPath(); ctx.moveTo(sx,sy+11); ctx.lineTo(dx,dy-12); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(sx,sy+11); ctx.lineTo(dx,dy); ctx.stroke();
         ctx.setLineDash([]);
       }
     });
@@ -973,17 +1071,20 @@ function draw(year){
         const nx=getX(md.positions,m.year);
         const mx2=mX(nx), my2=mY(md.valueY);
         const alpha=Math.max(0,1-(year-m.year)/3.2)*0.85;
-        ctx.globalAlpha=alpha;
-        ctx.strokeStyle=md.color; ctx.lineWidth=0.6; ctx.setLineDash([1,3]);
-        ctx.beginPath(); ctx.moveTo(mx2,my2-12); ctx.lineTo(mx2,my2-24); ctx.stroke();
-        ctx.setLineDash([]);
         const lbl=m.label.length>40?m.label.substring(0,38)+'…':m.label;
         ctx.font=`italic 400 12px 'Playfair Display', serif`;
         const tw=ctx.measureText(lbl).width;
+        const pillW=tw+12, pillH=17;
+        const top=findFreeTop(placedRects, mx2, my2-43, pillW, pillH, PT+4, H-PB-4);
+        placedRects.push({x1:mx2-pillW/2,x2:mx2+pillW/2,y1:top,y2:top+pillH});
+        ctx.globalAlpha=alpha;
+        ctx.strokeStyle=md.color; ctx.lineWidth=0.6; ctx.setLineDash([1,3]);
+        ctx.beginPath(); ctx.moveTo(mx2,my2-12); ctx.lineTo(mx2,top+pillH); ctx.stroke();
+        ctx.setLineDash([]);
         ctx.fillStyle='rgba(248,246,241,0.97)';
-        rr(mx2-tw/2-6, my2-43, tw+12, 17, 3); ctx.fill();
+        rr(mx2-pillW/2, top, pillW, pillH, 3); ctx.fill();
         ctx.fillStyle=md.color; ctx.textAlign='center';
-        ctx.fillText(lbl, mx2, my2-28);
+        ctx.fillText(lbl, mx2, top+15);
         ctx.globalAlpha=1;
         ctx.setLineDash([]);
       });
@@ -1002,10 +1103,10 @@ function draw(year){
       // Compute node positions first so we can check collisions
       const compNodes=visComps.map((c,vi)=>{
         const cx2=mX(getX(c.positions,year));
-        // Spread vertically in a wider band: ±0.14 around parent, skip the parent row
-        const totalSpread=0.28;
+        // Spread vertically in a wider band: ±0.17 around parent, skip the parent row
+        const totalSpread=0.34;
         const step=n>1?totalSpread/(n-1):0;
-        let cy2=mY(d.valueY - 0.14 + vi*step);
+        let cy2=mY(d.valueY - 0.17 + vi*step);
         // Keep within map bounds
         cy2=Math.max(PT+18, Math.min(H-PB-18, cy2));
         return {c, cx2, cy2};
@@ -1035,26 +1136,20 @@ function draw(year){
       // Sort by cy2 to assign vertical slots
       const sorted=[...compNodes].sort((a,b)=>a.cy2-b.cy2);
       const FONT_SIZE=13;
-      const LINE_H=18;
+      const LINE_H=21;
       ctx.font=`italic 400 ${FONT_SIZE}px 'Playfair Display', serif`;
 
-      // Resolve vertical label collisions: push each label down if it would overlap the previous
+      // Resolve label collisions against every other currently-visible label
+      // (other sub-components, discipline labels, milestones, client needs)
       const labelYs=[];
-      sorted.forEach(({c,cx2,cy2},i)=>{
+      sorted.forEach(({c,cx2,cy2})=>{
         const lbl=c.label;
         const tw=ctx.measureText(lbl).width;
-        const pillW=tw+16, pillH=LINE_H;
-        // Desired: above node
-        let ly=cy2-7;
-        // Clamp to map
-        ly=Math.max(PT+FONT_SIZE+4, Math.min(H-PB-4, ly));
-        // Push down if overlaps previous label in sorted order
-        if(i>0){
-          const prev=labelYs[i-1];
-          if(ly-pillH < prev.ly+4){
-            ly=prev.ly+pillH+4;
-          }
-        }
+        const pillW=tw+22, pillH=LINE_H;
+        const desiredTop=(cy2-7)-pillH;
+        const top=findFreeTop(placedRects, cx2, desiredTop, pillW, pillH, PT+FONT_SIZE+4, H-PB-4);
+        const ly=top+pillH;
+        placedRects.push({x1:cx2-pillW/2,x2:cx2+pillW/2,y1:top,y2:top+pillH});
         labelYs.push({cx2,cy2,lbl,tw,pillW,pillH,ly});
       });
 
@@ -1067,16 +1162,17 @@ function draw(year){
           ctx.lineWidth=0.5;
           ctx.beginPath(); ctx.moveTo(cx2,cy2-6); ctx.lineTo(cx2,ly+2); ctx.stroke();
         }
-        ctx.fillStyle=isHovComp?'rgba(248,246,241,1.0)':'rgba(248,246,241,0.95)';
-        rr(cx2-pillW/2, ly-pillH, pillW, pillH, 3); ctx.fill();
-        if(isHovComp){
-          ctx.strokeStyle='rgba(26,24,20,0.22)'; ctx.lineWidth=0.5;
-          rr(cx2-pillW/2, ly-pillH, pillW, pillH, 3); ctx.stroke();
-        }
+        // Frame is always visible — a lighter rectangle behind every sub-node label,
+        // extending a bit past the text, with a soft border for definition
+        ctx.fillStyle=isHovComp?'rgba(255,255,255,1.0)':'rgba(255,255,255,0.94)';
+        rr(cx2-pillW/2, ly-pillH, pillW, pillH, 4); ctx.fill();
+        ctx.strokeStyle=isHovComp?d.color+'70':'rgba(26,24,20,0.16)';
+        ctx.lineWidth=isHovComp?1.1:0.6;
+        rr(cx2-pillW/2, ly-pillH, pillW, pillH, 4); ctx.stroke();
         ctx.fillStyle=isHovComp?'rgba(26,24,20,0.95)':'rgba(26,24,20,0.80)';
         ctx.font=`italic 400 ${FONT_SIZE}px 'Playfair Display', serif`;
         ctx.textAlign='center';
-        ctx.fillText(lbl, cx2, ly-3);
+        ctx.fillText(lbl, cx2, ly-4);
       });
 
       // Store computed positions for hit-testing
@@ -1114,6 +1210,7 @@ function draw(year){
   // Draw circles first (all), then labels on top (to avoid label-behind-circle issues)
   discPositions.forEach(({d,cx,cy,isSel,isHov})=>{
     const r=isSel?9.5:isHov?8.5:7.5;
+    const dimmed = selDisc && !isSel && !isHov;
     if(isSel){
       ctx.beginPath(); ctx.arc(cx,cy,r+6,0,Math.PI*2);
       ctx.fillStyle=d.color+'18'; ctx.fill();
@@ -1124,7 +1221,7 @@ function draw(year){
     }
     ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2);
     ctx.fillStyle=d.color;
-    ctx.globalAlpha=isSel?1:isHov?0.90:0.80;
+    ctx.globalAlpha=isSel?1:isHov?0.90:dimmed?0.34:0.80;
     ctx.fill(); ctx.globalAlpha=1;
     if(isSel||isHov){
       ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2);
@@ -1138,33 +1235,29 @@ function draw(year){
     const r=isSel?9.5:isHov?8.5:7.5;
     ctx.font=`${isSel?'600':'400'} 14px 'Playfair Display', serif`;
     const tw=ctx.measureText(d.label).width;
-    return {d,cx,cy,r,isSel,tw,lw:tw+14,lh:18};
+    return {d,cx,cy,r,isSel,isHov,tw,lw:tw+18,lh:20};
   });
 
-  // Assign label Y: default is above the node; if another label on same row overlaps, push further up
-  const placed=[];
-  labelItems.forEach(item=>{
-    const baseY = item.cy - item.r - 10;
-    let ly = baseY;
-    // Check against already placed labels with similar Y (within 30px) and overlapping X
-    placed.forEach(p=>{
-      if(Math.abs(p.cy - item.cy) < 32){
-        const xOverlap = Math.abs(p.cx - item.cx) < (p.lw/2 + item.lw/2 + 6);
-        if(xOverlap){
-          // stagger: place this one higher
-          ly = Math.min(ly, p.ly - 18);
-        }
-      }
-    });
-    item.ly = ly;
-    placed.push({cx:item.cx, cy:item.cy, lw:item.lw, ly:item.ly});
+  // Place selected/hovered labels first (closest to their anchor, least movement),
+  // then the rest — each checked against every other currently-visible label
+  // (sub-components, milestones, client needs, and labels already placed here).
+  const order=[...labelItems].sort((a,b)=>(b.isSel-a.isSel)||(b.isHov-a.isHov));
+  order.forEach(item=>{
+    const desiredTop = item.cy - item.r - 10 - 16;
+    const top = findFreeTop(placedRects, item.cx, desiredTop, item.lw, item.lh, PT+4, H-PB-4);
+    item.ly = top+16;
+    placedRects.push({x1:item.cx-item.lw/2,x2:item.cx+item.lw/2,y1:top,y2:top+item.lh});
   });
 
-  labelItems.forEach(({d,cx,isSel,tw,lw,lh,ly})=>{
+  labelItems.forEach(({d,cx,isSel,isHov,tw,lw,lh,ly})=>{
+    const dimmed = selDisc && !isSel && !isHov;
     ctx.font=`${isSel?'600':'400'} 14px 'Playfair Display', serif`;
-    ctx.fillStyle='rgba(248,246,241,0.95)';
-    rr(cx-lw/2, ly-15, lw, lh, 3); ctx.fill();
-    ctx.fillStyle=isSel?d.color:'rgba(26,24,20,0.88)';
+    ctx.fillStyle=isSel?'rgba(255,255,255,1.0)':dimmed?'rgba(255,255,255,0.80)':'rgba(255,255,255,0.94)';
+    rr(cx-lw/2, ly-16, lw, lh, 4); ctx.fill();
+    ctx.strokeStyle=isSel?d.color+'70':dimmed?'rgba(26,24,20,0.08)':'rgba(26,24,20,0.16)';
+    ctx.lineWidth=isSel?1.1:0.6;
+    rr(cx-lw/2, ly-16, lw, lh, 4); ctx.stroke();
+    ctx.fillStyle=isSel?d.color:dimmed?'rgba(26,24,20,0.42)':'rgba(26,24,20,0.88)';
     ctx.textAlign='center';
     ctx.fillText(d.label, cx, ly);
   });
@@ -1233,7 +1326,7 @@ tooltip.style.cssText=`
   box-shadow:0 4px 16px rgba(26,24,20,0.22);
   pointer-events:none;
 `;
-document.querySelector('.map-wrap').appendChild(tooltip);
+document.querySelector('.map-canvas-area').appendChild(tooltip);
 
 let tooltipTimer=null;
 function showTooltip(text, ex, ey){
@@ -1241,7 +1334,7 @@ function showTooltip(text, ex, ey){
   tooltip.textContent=text;
   tooltip.style.opacity='1';
   // Position near cursor, keep within bounds
-  const wrap=document.querySelector('.map-wrap');
+  const wrap=document.querySelector('.map-canvas-area');
   const ww=wrap.clientWidth, wh=wrap.clientHeight;
   let tx=ex+16, ty=ey-10;
   tooltip.style.left=tx+'px'; tooltip.style.top=ty+'px';
